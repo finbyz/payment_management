@@ -11,7 +11,7 @@ from frappe.utils import nowdate
 
 
 @frappe.whitelist()
-def create_payment_request(selected_rows,company):
+def create_payment_request(selected_rows, company, mode_of_payment):
     response = {"error": [], "success": []}
     selected_rows = frappe.parse_json(selected_rows)
     grouped_by_supplier = defaultdict(list)
@@ -37,12 +37,11 @@ def create_payment_request(selected_rows,company):
                     "party": party,
                     "party_type": row.get("party_type"),
                     "payment_request_type": "Outward",
-                    "party_type": row.get("party_type"),
                     "reference_doctype": row.get("voucher_type"),
                     "reference_name": row.get("voucher_no"),
                     "grand_total": get_amount(ref_doc, party),
-                    "transaction_date":nowdate(),
-                    "mode_of_payment":"E payment",
+                    "transaction_date": nowdate(),
+                    "mode_of_payment": mode_of_payment,
                     "bank_account": bank_account,
                 }
             )
@@ -58,7 +57,7 @@ def create_payment_request(selected_rows,company):
 
 
 @frappe.whitelist()
-def create_payment_entry(selected_rows,company):
+def create_payment_entry(selected_rows, company, mode_of_payment):
     selected_rows = frappe.parse_json(selected_rows)
     grouped_by_supplier = defaultdict(list)
     response = {"error": [], "success": []}
@@ -92,6 +91,18 @@ def create_payment_entry(selected_rows,company):
 
         exchange_rate = get_exchange_rate(account_currency, party_currency)
 
+        workflow_name = frappe.db.get_value(
+            "Workflow", {"document_type": "Payment Entry", "is_active": 1}, "name"
+        )
+        initial_workflow_state = None
+        if workflow_name:
+            initial_workflow_state = frappe.db.get_value(
+                "Workflow Document State",
+                {"parent": workflow_name},
+                "state",
+                order_by="idx asc",
+            )
+
         payment_entry = frappe.get_doc(
             {
                 "doctype": "Payment Entry",
@@ -105,11 +116,12 @@ def create_payment_entry(selected_rows,company):
                 "cost_center": row["cost_center"],
                 "source_exchange_rate": exchange_rate or 1,
                 "references": references,
-                "posting_date":nowdate(),
-                "mode_of_payment": "E payment",
-                "paid_from":company.default_bank_account,
+                "posting_date": nowdate(),
+                "mode_of_payment": mode_of_payment,
+                "paid_from": company.default_bank_account,
                 "reference_no": "RTGS",
-                "reference_date":nowdate(),
+                "reference_date": nowdate(),
+                "workflow_state": initial_workflow_state,
             }
         )
 
