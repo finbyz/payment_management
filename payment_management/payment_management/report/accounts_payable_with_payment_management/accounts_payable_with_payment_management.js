@@ -529,54 +529,62 @@ function listner_to_checkbox() {
 
 $(function() {
 	const initializeReport = () => {
-		frappe.query_report.page.add_action_item('Create Payment Request', async function() {
+		frappe.query_report.page.add_action_item('Create Payment Request', function() {
 			const selected_rows = frappe.query_report.get_checked_items();
 			if (selected_rows.length === 0) {
 				frappe.msgprint(__("Please select at least one row to create payment request."));
 				return;
 			}
 
-			const result = await frappe.call({
-				method: 'payment_management.api.create_payment_request',
-				args: {
-					selected_rows,
-					company: frappe.query_report.get_filter_value("company"),
+			// Ask for Mode of Payment before proceeding
+			show_mode_of_payment_dialog(__("Create Payment Request"), async (mode_of_payment) => {
+				const result = await frappe.call({
+					method: 'payment_management.api.create_payment_request',
+					args: {
+						selected_rows,
+						company: frappe.query_report.get_filter_value("company"),
+						mode_of_payment,
+					}
+				});
+
+				if (result.message.success) {
+					frappe.msgprint([
+						...result.message.success,
+						...result.message.error
+					].join('<br>'));
+				} else {
+					frappe.msgprint(result.message.error.join('<br>'));
 				}
 			});
-
-			if (result.message.success) {
-				frappe.msgprint([
-					...result.message.success,
-					...result.message.error
-				].join('<br>'));
-			} else {
-				frappe.msgprint(result.message.error.join('<br>'));
-			}
 		}, __("Action"));
 
-		frappe.query_report.page.add_action_item('Create Payment Entry', async function() {
+		frappe.query_report.page.add_action_item('Create Payment Entry', function() {
 			const selected_rows = frappe.query_report.get_checked_items();
 			if (selected_rows.length === 0) {
 				frappe.msgprint(__("Please select at least one row to create payment entry."));
 				return;
 			}
 
-			const result = await frappe.call({
-				method: 'payment_management.api.create_payment_entry',
-				args: {
-					selected_rows,
-					company: frappe.query_report.get_filter_value("company"),
+			// Ask for Mode of Payment before proceeding
+			show_mode_of_payment_dialog(__("Create Payment Entry"), async (mode_of_payment) => {
+				const result = await frappe.call({
+					method: 'payment_management.api.create_payment_entry',
+					args: {
+						selected_rows,
+						company: frappe.query_report.get_filter_value("company"),
+						mode_of_payment,
+					}
+				});
+
+				if (result.message.success) {
+					frappe.msgprint([
+						...result.message.success,
+						...result.message.error
+					].join('<br>'));
+				} else {
+					frappe.msgprint(result.message.error.join('<br>'));
 				}
 			});
-
-			if (result.message.success) {
-				frappe.msgprint([
-					...result.message.success,
-					...result.message.error
-				].join('<br>'));
-			} else {
-				frappe.msgprint(result.message.error.join('<br>'));
-			}
 		}, __("Action"));
 
 		updateBankBalanceCards();
@@ -601,3 +609,23 @@ $(function() {
 });
 
 
+// Opens a dialog prompting the user to select a Mode of Payment.
+// Calls `callback(mode_of_payment)` only when the user confirms with a value.
+function show_mode_of_payment_dialog(title, callback) {
+	frappe.prompt(
+		[
+			{
+				fieldname: "mode_of_payment",
+				fieldtype: "Link",
+				options: "Mode of Payment",
+				label: __("Mode of Payment"),
+				reqd: 1,
+			},
+		],
+		(values) => {
+			callback(values.mode_of_payment);
+		},
+		title,
+		__("Confirm")
+	);
+}
