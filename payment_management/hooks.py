@@ -1,9 +1,19 @@
 app_name = "payment_management"
 app_title = "Payment Management"
-app_publisher = "FInbyz"
-app_description = "Payment Management"
-app_email = "info@finbyz.com"
-app_license = "MIT"
+app_publisher = "FinByz Tech Pvt Ltd"
+app_description = "Accounts Payable report for ERPNext: tick supplier bills, compare with bank balance, create draft payments"
+app_email = "info@finbyz.tech"
+app_license = "gpl-3.0"
+required_apps = ["erpnext"]
+
+add_to_apps_screen = [
+	{
+		"name": "payment_management",
+		"logo": "/assets/payment_management/images/payment_management-logo.svg",
+		"title": "Payment Management",
+		"route": "/app/query-report/Accounts Payable with Payment Management",
+	}
+]
 
 # Includes in <head>
 # ------------------

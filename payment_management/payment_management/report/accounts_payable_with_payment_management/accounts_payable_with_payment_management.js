@@ -108,11 +108,11 @@ frappe.query_reports["Accounts Payable with Payment Management"] = {
 
 		},
 		{
-			fieldname: "range1",
-			label: __("Ageing Range 1"),
-			fieldtype: "Int",
-			default: "30",
-			reqd: 1,
+			fieldname: "age_as_on",
+			label: __("Age as on"),
+			fieldtype: "Select",
+			options: "Report Date\nToday",
+			default: "Report Date",
 			on_change: function () {
 				total_amount = 0;
 
@@ -122,14 +122,12 @@ frappe.query_reports["Accounts Payable with Payment Management"] = {
 				);
 
 			},
-
 		},
 		{
-			fieldname: "range2",
-			label: __("Ageing Range 2"),
-			fieldtype: "Int",
-			default: "60",
-			reqd: 1,
+			fieldname: "range",
+			label: __("Ageing Range"),
+			fieldtype: "Data",
+			default: "30, 60, 90, 120",
 			on_change: function () {
 				total_amount = 0;
 
@@ -139,41 +137,6 @@ frappe.query_reports["Accounts Payable with Payment Management"] = {
 				);
 
 			},
-
-		},
-		{
-			fieldname: "range3",
-			label: __("Ageing Range 3"),
-			fieldtype: "Int",
-			default: "90",
-			reqd: 1,
-			on_change: function () {
-				total_amount = 0;
-
-				frappe.query_report.refresh().then(() => {
-					unchecked_all_checkbox();
-				}
-				);
-
-			},
-
-		},
-		{
-			fieldname: "range4",
-			label: __("Ageing Range 4"),
-			fieldtype: "Int",
-			default: "120",
-			reqd: 1,
-			on_change: function () {
-				total_amount = 0;
-
-				frappe.query_report.refresh().then(() => {
-					unchecked_all_checkbox();
-				}
-				);
-
-			},
-
 		},
 		{
 			fieldname: "payment_terms_template",

@@ -1,61 +1,74 @@
-**Accounts Payable with Payment Management Report**
----------------------------------------------------
+# Payment Management for ERPNext
 
-**Problem Statement**
+Payment Management adds one report to ERPNext: **Accounts Payable with Payment Management**. It shows the same outstanding supplier bills as the standard Accounts Payable report, and lets you tick the bills you want to pay today, see the total against your bank balance, and create the payment documents in one click.
 
-The Accounts Payable report in ERPNext provides a comprehensive overview of all outstanding payables to suppliers. Now out of these payable, the management or finance head may want to decide which invoices to be processed today. If action is based various factors including total payment that they can process based on bank balance.
+Full guide: [Payment Management for ERPNext](https://finbyz.tech/erpnext/apps/accounts-payable-payment-management-report)
 
-Currently there is no easy way to give instructions to process specific outstanding payments to the accounts team from accounts payable report. This new report tries to solve this problem.
+## Who it is for
 
-**Introduction**
+Finance heads, owners and accounts teams who decide each day or week which supplier invoices to pay, and who want that decision to turn straight into draft payments for the accounts team to check and submit.
 
-This report is identical to Accounts Payable report, but it adds additional features of allowing user to choose payments to be processed, shows total amount of chosen payments to compare it with bank balance and process payments by creating draft payment entry or payment order directly from the report.
+## The problem it solves
 
-**Access the report:**
+The standard Accounts Payable report tells you what you owe, but it does not help you choose what to pay. In most companies the payment list is prepared in a spreadsheet, checked against the bank balance by hand, and then each Payment Entry is typed again in ERPNext. This report keeps the whole step inside ERPNext.
 
-1.  Search for "Accounts Payable with Payment Management Report" in ERPNext.
-    
-2.  The report will load, displaying the relevant data
-    
-    ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXcd2R0ERydfAXGbd31UYCho1hNAoELSClTPxfzRlGYiquRUAoM1agByahzFdc_g8cnLMUc1ZbTzb02deUqebTnbkyLX6alf0P_j4nBzwsqahYo8q2rPzRuzYlUk6YY3qkiEe_hTocN2NEqBSwevXnvhzZx7PAGGXRmc3hfBOA?key=o2pLARlkV8oC0DpOaWuWPA)
+## What the app adds
 
-**Using the Report Filters**
+- **One new Script Report** in the Payment Management module, built on ERPNext's own Accounts Payable logic, so ageing, party filters and outstanding amounts match the standard report.
+- **A checkbox on every row.** Rows without a voucher, and rows with nothing outstanding, cannot be ticked.
+- **Summary cards at the top.** Selected Amount always shows the total of the ticked bills. When you pick a Company Bank Account in the filters, the report also shows that account's Bank Balance (from its ledger) and the Remaining Balance after the selected payments.
+- **Two extra filters.** Company Bank Account, for the balance cards, and Due Entries (on by default), which limits the list to bills due on or before the report date.
+- **Create Payment Entry** in the Action menu. On version 16 the app first asks for the Mode of Payment, then makes one draft Payment Entry per supplier, with every ticked bill of that supplier added as a reference and allocated in full. Purchase Invoices and Journal Entries can both be selected.
+- **Create Payment Request** in the same menu. On version 16 it also asks for the Mode of Payment, then makes one outward Payment Request for each ticked Purchase Invoice. Journal Entries are skipped here.
+- **Clear results.** After each action a message lists every document created, with links to the supplier, the bill and the new payment document, plus any errors.
 
-All filters in this report function as standard filters in the ERPNext Accounts Payable report.
+All other filters work the same as in the standard Accounts Payable report. On version 16 that includes the single Ageing Range field (for example 30, 60, 90, 120) and Age as on.
 
-1.  Group By Supplier: When this filter is applied, the data is displayed as grouped by supplier.
-    
-    ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXcbphW5iVOTsGn6uWzELtcWQIbKX4sKNUnGf1L6RqeuEyaJSkez8ddBVk_jHBbHWWfD9hjovCv3eo9jjXIKYv5_akwtjBCe-VeyIMqrp5lmJYc2YoKFCdDX1wFoyv9CEHvIcTQF2Xkmabu24iqvOzNgW8xx1HRWJNyKr8U4KA?key=o2pLARlkV8oC0DpOaWuWPA)
+Payment documents are only saved as drafts. Nothing is submitted, so your normal checks and approvals still apply.
 
-**Creating Payment Entries:**
+## Installation
 
-1.  **Selecting Rows:** Select the rows corresponding to the invoices you want to pay. The system adds the amount of each selected invoice to the number card, showing the total amount to be paid
-    
-    ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXcbphW5iVOTsGn6uWzELtcWQIbKX4sKNUnGf1L6RqeuEyaJSkez8ddBVk_jHBbHWWfD9hjovCv3eo9jjXIKYv5_akwtjBCe-VeyIMqrp5lmJYc2YoKFCdDX1wFoyv9CEHvIcTQF2Xkmabu24iqvOzNgW8xx1HRWJNyKr8U4KA?key=o2pLARlkV8oC0DpOaWuWPA)
-2.  **Number Card:** Displays the total amount of the selected invoices. Additionally, “Actions” Button will be visible at the upper right corner of the report.
-    
-    ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXcYmMXCpfz7X4HiZCPhFLMRGMlyxzvLwHOkS3F6e_G20eckVH0NrsNk8WcZbZnWu-3P13IiQcxyFm8_fQvtFh9RlxAQtKyVbIs4mDmcNR1P971GQTFtzLpXJcxh98JA5S83IML-cTaBc3psIUIkvAvTtEBI_xxY0OZEeL9f1g?key=o2pLARlkV8oC0DpOaWuWPA)
-3.  **Creating Payment Entries:**
-    
-    1.  Click on the Action button.
-        
-    2.  Select Create Payment Entry.
-        
-    3.  The system will create a payment entry for each selected supplier.
-        
-    4.  Once the message appears following payment entry creation, clicking the payment entry link will take you to the relevant Payment Entry
-        
-    
-    ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXdFAPuna1WNXs9Q4zfCIVuhsTgTYsx-h3AXtw868rfDcfVYBXy0DKNlkhW2xlMJUg_rgayEdrSVA8zIjh5jxmyntP3zID4R33d9_Iw2Z6a5AbDmu-g3bv5BKJpePI56JPJlBXVn43bIrjac5TkexrEYohtNq5AheamH-lDsPQ?key=o2pLARlkV8oC0DpOaWuWPA)
+Use the branch that matches your ERPNext version:
 
-**Additional Features**
+```bash
+cd ~/frappe-bench
+bench get-app https://github.com/finbyz/payment_management --branch version-16
+bench --site your-site install-app payment_management
+bench --site your-site migrate
+```
 
-1.  **Handling Multiple Documents:** If you have both Purchase Invoices and Journal Entries in the system, you can select rows for both. The system will create a payment for each selected document.
-    
-2.  **Create Payment Request:** There is a Create Payment Request option within the Action button to automatically generate payment requests.
-    
-    ![](https://lh7-rt.googleusercontent.com/docsz/AD_4nXdsKt0-n6fv4Dd7TrivFE6WFKf_36t4H25oIyHJ320HOlVC1ikDtWSBLCG1oC3GcfQa_kRE2T17BHKcf9moeVrNZfPk30QOfakXLxT-5NaGb-kmMpaGtkl5t9KWsZrsD6oUM2-HLQhcXY-wh2p2lR5F3XQ12q9Tou6A6H1Q?key=o2pLARlkV8oC0DpOaWuWPA)
+For ERPNext version 15 use `--branch version-15`, for version 14 use `--branch version-14`. On Frappe Cloud, add the app from the [Marketplace](https://cloud.frappe.io/marketplace/apps/payment_management).
 
-**Conclusion**
+## Set-up
 
-The Accounts Payable with Payment Management report is an essential tool for financial management, providing a clear view of outstanding payables and facilitating eƯicient payment processing. By using this report, businesses can ensure timely payments and maintain good relationships with suppliers
+1. In Company, set the **Default Bank Account**. New Payment Entries are paid from this account.
+2. Mode of Payment: on version 16 you pick it in a dialog each time. On version 14 and 15 the app always uses a Mode of Payment named **E payment**, so create it if you do not have one. New Payment Entries get the reference number RTGS with today's date, and you can change it on the draft before you submit. If a Payment Entry workflow is active, version 16 sets the draft to the workflow's first state.
+3. Make sure your users have one of these roles: Accounts User, Accounts Manager, Purchase User or Auditor.
+
+## First use
+
+1. Search for **Accounts Payable with Payment Management** in the awesome bar and open the report.
+2. Choose the company and, if you want the balance cards, the Company Bank Account.
+3. Tick the bills you want to pay. Watch Selected Amount and Remaining Balance as you go.
+4. Open **Action** and choose Create Payment Entry or Create Payment Request (on version 16, pick the Mode of Payment and confirm).
+5. Open the links in the message, check each draft, and submit it when it is right.
+
+## Supported versions
+
+| ERPNext | Branch |
+| --- | --- |
+| Version 16 | `version-16` |
+| Version 15 | `version-15` |
+| Version 14 | `version-14` |
+
+## Licence
+
+GNU General Public License v3. See [license.txt](license.txt).
+
+## Documentation and support
+
+- Guide: [Payment Management for ERPNext](https://finbyz.tech/erpnext/apps/accounts-payable-payment-management-report)
+- More open-source apps: [ERPNext apps by FinByz](https://finbyz.tech/erpnext/apps)
+- Help with set-up or changes: [contact FinByz](https://finbyz.tech/contact)
+
+Built and maintained by [FinByz Tech](https://finbyz.tech/erpnext), an ERPNext partner founded in 2016.
