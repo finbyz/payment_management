@@ -213,3 +213,14 @@ app_license = "MIT"
 # auth_hooks = [
 # 	"payment_management.auth.validate"
 # ]
+
+
+# Apps screen tile (added Dec 2026, FinByz logo set)
+add_to_apps_screen = [
+	{
+		"name": "payment_management",
+		"logo": "/assets/payment_management/images/payment_management-logo.svg",
+		"title": "Payment Management",
+		"route": "/app",
+	}
+]
