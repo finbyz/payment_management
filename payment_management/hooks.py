@@ -1,9 +1,9 @@
 app_name = "payment_management"
 app_title = "Payment Management"
-app_publisher = "FInbyz"
+app_publisher = "FinByz Tech Pvt Ltd"
 app_description = "Payment Management"
-app_email = "info@finbyz.com"
-app_license = "MIT"
+app_email = "info@finbyz.tech"
+app_license = "gpl-3.0"
 
 # Includes in <head>
 # ------------------
